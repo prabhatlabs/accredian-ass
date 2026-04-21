@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Accredian Enterprise Landing Page
 
-## Getting Started
+This is a partial clone of the Accredian Enterprise website built using Next.js 16 (React 19) and Tailwind CSS v4.
 
-First, run the development server:
+## 🚀 Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Responsive Design:** Fully optimized for mobile, tablet, and desktop.
+- **Reusable Components:** Cleanly separated components for Navbar, Hero, Stats, Domain Expertise, CAT Framework, Partners, Lead Form, and Footer.
+- **CAT Framework Section:** Showcasing Accredian's proprietary Concept-to-Analysis-to-Transfer methodology.
+- **Lead Capture Form:** A functional form with a mock API integration.
+- **Modern UI:** Built with Tailwind CSS v4 and Lucide React icons.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 🛠️ Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Framework:** Next.js (App Router)
+- **Library:** React 19
+- **Styling:** Tailwind CSS v4
+- **Icons:** React Icons (Lu)
+- **Language:** TypeScript
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📦 Setup Instructions
 
-## Learn More
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/yourusername/accredian-enterprise-page.git
+   cd accredian-enterprise-page
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. **Install dependencies:**
+   ```bash
+   npm install
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. **Run the development server:**
+   ```bash
+   npm run dev
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. **Open in browser:**
+   Navigate to [http://localhost:3000](http://localhost:3000)
 
-## Deploy on Vercel
+## 🧠 Approach Taken
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. **Research & Analysis:** Analyzed the reference website [enterprise.accredian.com](https://enterprise.accredian.com/) to identify key sections and branding elements.
+2. **Component Architecture:** Designed a modular structure where each section is a standalone component for better maintainability and reusability.
+3. **Styling Strategy:** Used Tailwind CSS v4 for utility-first styling, ensuring a clean and modern aesthetic that matches Accredian's brand (primarily blue and white).
+4. **Functional Integration:** Implemented a Lead Capture form with client-side validation and a mock API route (`/api/lead`) to simulate data submission.
+5. **Responsiveness:** Employed mobile-first design principles using Tailwind's responsive modifiers (`sm:`, `md:`, `lg:`).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 🤖 AI Usage
+
+- **Research:** Used AI to summarize website sections and key messaging when direct access was limited by CSR architecture.
+- **Boilerplate:** AI assisted in generating initial component structures and Tailwind layouts.
+- **Optimization:** AI helped in refining the CSS transitions and responsive grid layouts.
+- **Manual Improvements:**
+  - Fine-tuned the blue color palette to match the reference site.
+  - Manually structured the `CATFramework` and `DomainExpertise` content for accuracy.
+  - Implemented the sticky Navbar logic and mobile menu state.
+  - Added custom mock API logic for the form submission.
+
+## ⭐ Improvements with More Time
+
+- **Real API Integration:** Connect the lead capture form to a real CRM or Database (e.g., PostgreSQL/Prisma).
+- **Animations:** Add scroll-triggered animations using Framer Motion for a more dynamic feel.
+- **Content Management:** Integrate a headless CMS (like Sanity or Contentful) to manage landing page content dynamically.
+- **SEO Optimization:** Implement Meta tags, Open Graph images, and structured data for better search visibility.
+- **Unit Testing:** Add Jest/Cypress tests for critical components like the Lead Form.
