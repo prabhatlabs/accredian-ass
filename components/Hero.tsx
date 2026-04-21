@@ -6,7 +6,7 @@ import { LuCircleCheck } from "react-icons/lu";
 const Hero = () => {
   return (
     <section id="home" className="pt-32 pb-16 lg:pt-40 lg:pb-24 bg-white">
-      <div className="max-w-[1920px] mx-auto px-4 md:px-8">
+      <div className="max-w-[1920px] mx-auto px-6">
         <div className="bg-zinc-50 rounded-[40px] p-8 lg:p-16 relative overflow-hidden flex flex-col lg:flex-row items-center gap-12 border border-zinc-100 shadow-sm">
           <div className="flex-1 z-10">
             <h1 className="text-5xl lg:text-7xl font-bold text-zinc-900 leading-tight mb-8">

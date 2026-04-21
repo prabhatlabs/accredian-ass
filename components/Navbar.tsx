@@ -10,7 +10,7 @@ const Navbar = () => {
 
   const navLinks = [
     { name: "Home", href: "#home", id: "home" },
-    { name: "Stats", href: "#case-studies", id: "stats" },
+    { name: "Stats", href: "#case-studies", id: "case-studies" },
     { name: "Clients", href: "#clients", id: "clients" },
     { name: "Accredian Edge", href: "#edge", id: "edge" },
     { name: "CAT", href: "#cat", id: "cat" },
@@ -20,21 +20,35 @@ const Navbar = () => {
   ];
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 100;
-      // Simple logic for active section
-      if (scrollPosition < 500) setActiveSection("home");
-      else if (scrollPosition < 1200) setActiveSection("stats");
-      // ... more logic could be added here
+    const observerOptions = {
+      root: null,
+      rootMargin: "-100px 0px -60% 0px", // Adjust to trigger when section is in top-middle of view
+      threshold: 0,
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+
+    const observerCallback = (entries: IntersectionObserverEntry[]) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveSection(entry.target.id);
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(observerCallback, observerOptions);
+
+    // Observe all sections that have IDs matching our nav links
+    navLinks.forEach((link) => {
+      const element = document.getElementById(link.id);
+      if (element) observer.observe(element);
+    });
+
+    return () => observer.disconnect();
+  }, [navLinks]);
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-zinc-100 py-4 shadow-sm">
-      <div className="max-w-[1920px] mx-auto px-4 md:px-8 flex items-center justify-between">
-        <Link href="/" className="flex flex-col">
+      <div className="max-w-[1920px] mx-auto px-6 flex items-center justify-between">
+        <Link href="/" className="flex flex-col" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
           <span className="text-2xl font-bold text-blue-600 leading-tight">accredian</span>
           <span className="text-[10px] text-zinc-500 font-medium tracking-tight -mt-1">credentials that matter</span>
         </Link>
@@ -45,13 +59,13 @@ const Navbar = () => {
             <Link
               key={link.id}
               href={link.href}
-              className={`text-sm font-medium transition-all relative py-1 ${
-                activeSection === link.id ? "text-blue-600" : "text-zinc-700 hover:text-blue-600"
+              className={`text-sm font-bold transition-all relative py-1 ${
+                activeSection === link.id ? "text-blue-600" : "text-zinc-600 hover:text-blue-600"
               }`}
             >
               {link.name}
               {activeSection === link.id && (
-                <span className="absolute bottom-0 left-0 right-0 h-1 bg-blue-600 rounded-full" />
+                <span className="absolute -bottom-[18px] left-0 right-0 h-1 bg-blue-600 rounded-full" />
               )}
             </Link>
           ))}
@@ -68,12 +82,12 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="lg:hidden absolute top-full left-0 right-0 bg-white border-b border-zinc-100 py-6 px-4 flex flex-col gap-4 shadow-lg">
+        <div className="lg:hidden absolute top-full left-0 right-0 bg-white border-b border-zinc-100 py-6 px-6 flex flex-col gap-4 shadow-lg animate-in slide-in-from-top-2 duration-300">
           {navLinks.map((link) => (
             <Link
               key={link.id}
               href={link.href}
-              className="text-lg font-medium text-zinc-800 py-2"
+              className={`text-lg font-bold ${activeSection === link.id ? "text-blue-600" : "text-zinc-800"}`}
               onClick={() => setIsOpen(false)}
             >
               {link.name}

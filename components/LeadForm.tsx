@@ -57,7 +57,7 @@ const LeadForm = () => {
 
   return (
     <section id="contact" className="py-24 bg-white">
-      <div className="max-w-[1920px] mx-auto px-4 md:px-8">
+      <div className="max-w-[1920px] mx-auto px-6">
         <div className="flex flex-col lg:flex-row items-center gap-16">
           <div className="lg:w-1/2">
             <h2 className="text-3xl md:text-5xl font-bold text-zinc-900 mb-8 leading-tight">

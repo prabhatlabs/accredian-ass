@@ -22,7 +22,7 @@ const AccredianEdge = () => {
 
   return (
     <section id="edge" className="py-24 bg-white overflow-hidden">
-      <div className="max-w-[1920px] mx-auto px-4 md:px-8">
+      <div className="max-w-[1920px] mx-auto px-6">
         <div className="text-center mb-20">
           <h2 className="text-4xl md:text-5xl font-bold text-zinc-900 mb-6">
             The <span className="text-blue-600">Accredian Edge</span>
@@ -32,7 +32,7 @@ const AccredianEdge = () => {
           </p>
         </div>
 
-        <div className="relative max-w-6xl mx-auto px-8">
+        <div className="relative max-w-6xl mx-auto px-6">
           {/* Connecting Line (Dashed) */}
           <div className="absolute top-1/2 left-0 right-0 h-0.5 border-t-2 border-dashed border-zinc-200 -z-10 hidden lg:block" />
 

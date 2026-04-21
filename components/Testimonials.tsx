@@ -19,7 +19,7 @@ const Testimonials = () => {
 
   return (
     <section id="testimonials" className="py-24 bg-white overflow-hidden">
-      <div className="max-w-[1920px] mx-auto px-4 md:px-8">
+      <div className="max-w-[1920px] mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-zinc-900 mb-6">
             Testimonials from <span className="text-blue-600">Our Partners</span>

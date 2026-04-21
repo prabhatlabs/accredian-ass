@@ -13,7 +13,7 @@ const Partners = () => {
 
   return (
     <section id="clients" className="py-24 bg-zinc-50/50">
-      <div className="max-w-[1920px] mx-auto px-4 md:px-8">
+      <div className="max-w-[1920px] mx-auto px-6">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-zinc-900 mb-6">
             Our Proven <span className="text-blue-600">Partnerships</span>
